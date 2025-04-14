@@ -1,4 +1,4 @@
-//! Reference: https://docs.x.ai/api/endpoints#completions
+//! Reference: [docs/api-reference#completions-legacy](https://docs.x.ai/docs/api-reference#completions-legacy)
 
 use crate::error::check_for_model_error;
 use crate::error::XaiError;

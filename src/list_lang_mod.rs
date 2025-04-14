@@ -1,4 +1,4 @@
-//! Reference: https://docs.x.ai/api/endpoints#list-language-models
+//! Reference: [docs/api-reference#list-language-models](https://docs.x.ai/docs/api-reference#list-language-models)
 
 use crate::error::check_for_model_error;
 use crate::error::XaiError;

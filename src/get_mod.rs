@@ -1,4 +1,4 @@
-//! Reference: https://docs.x.ai/api/endpoints#get-model
+//! Reference: [docs/api-reference#get-model](https://docs.x.ai/docs/api-reference#get-model)
 
 use crate::error::check_for_model_error;
 use crate::error::XaiError;

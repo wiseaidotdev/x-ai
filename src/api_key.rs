@@ -1,4 +1,4 @@
-//! Reference: https://docs.x.ai/api/endpoints#api-key
+//! Reference: [docs/api-reference#api-key](https://docs.x.ai/docs/api-reference#api-key)
 
 use crate::error::check_for_model_error;
 use crate::traits::ApiKeyFetcher;

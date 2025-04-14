@@ -1,4 +1,4 @@
-//! Reference: https://docs.x.ai/api/endpoints#chat-completions
+//! Reference: [docs/api-reference#chat-completions](https://docs.x.ai/docs/api-reference#chat-completions)
 
 use crate::error::check_for_model_error;
 use crate::error::XaiError;
