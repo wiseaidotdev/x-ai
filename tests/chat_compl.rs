@@ -1,3 +1,10 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use x_ai::chat_compl::ChatCompletionsRequestBuilder;
 use x_ai::client::XaiClient;
 use x_ai::traits::ChatCompletionsFetcher;
@@ -7,6 +14,7 @@ use x_ai::chat_compl::Message;
 use x_ai::traits::ClientConfig;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_chat_completion() {
     let client = XaiClient::builder()
         .build()
@@ -19,19 +27,15 @@ async fn test_chat_completion() {
     );
 
     let messages = vec![
-        Message {
-            role: "system".to_string(),
-            content: "You are Grok, a chatbot inspired by the Hitchhikers Guide to the Galaxy."
-                .to_string(),
-        },
-        Message {
-            role: "user".to_string(),
-            content: "What is the answer to life and universe?".to_string(),
-        },
+        Message::text(
+            "system",
+            "You are Grok, a chatbot inspired by the Hitchhikers Guide to the Galaxy.",
+        ),
+        Message::text("user", "What is the answer to life and universe?"),
     ];
 
     let request_builder =
-        ChatCompletionsRequestBuilder::new(client.clone(), "grok-beta".to_string(), messages)
+        ChatCompletionsRequestBuilder::new(client.clone(), "grok-4".to_string(), messages)
             .temperature(0.0)
             .stream(false);
 
@@ -49,6 +53,12 @@ async fn test_chat_completion() {
 
     let completion = response.unwrap();
     assert_eq!(completion.object, "chat.completion");
-    assert!(completion.choices.len() > 0);
+    assert!(!completion.choices.is_empty());
     assert_eq!(completion.choices[0].message.role, "assistant");
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

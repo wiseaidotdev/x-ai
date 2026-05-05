@@ -1,3 +1,10 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 //! Reference: https://docs.x.ai/api/endpoints#list-embedding-models
 
 use crate::error::XaiError;
@@ -6,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EmbeddingModelsResponse {
-    pub models: Vec<EmbeddingModel>,
+    pub data: Vec<EmbeddingModel>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -35,9 +42,17 @@ where
             let models_response = response.json::<EmbeddingModelsResponse>().await?;
             Ok(models_response)
         } else {
-            Err(XaiError::Http(
-                response.error_for_status().unwrap_err().to_string(),
-            ))
+            let error_body = response.text().await.unwrap_or_else(|_| "".to_string());
+            if let Some(model_error) = crate::error::check_for_model_error(&error_body) {
+                return Err(model_error);
+            }
+            Err(XaiError::Http(error_body))
         }
     }
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

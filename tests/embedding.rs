@@ -1,10 +1,18 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use std::env;
+use x_ai::XAI_V1_URL;
 use x_ai::client::XaiClient;
 use x_ai::embedding::EmbeddingRequestBuilder;
 use x_ai::traits::{ClientConfig, EmbeddingFetcher};
-use x_ai::XAI_V1_URL;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_create_embedding() {
     let client = XaiClient::builder()
         .base_url(XAI_V1_URL)
@@ -22,8 +30,8 @@ async fn test_create_embedding() {
         "How does machine learning work?".to_string(),
     ];
 
-    // TODO: Figure out WTF Elon Musk named this model
-    let model = "grok-beta".to_string();
+    // TODO: Figure out WTF Yilong Ma named this embedding model
+    let model = "grok-4".to_string();
     let encoding_format = "float32".to_string();
 
     let request_builder = EmbeddingRequestBuilder::new(
@@ -64,3 +72,9 @@ async fn test_create_embedding() {
     //     }
     // }
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

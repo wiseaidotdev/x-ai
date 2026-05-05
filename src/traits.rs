@@ -1,3 +1,10 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 #![allow(async_fn_in_trait)]
 
 use crate::api_key::ApiKeyInfo;
@@ -14,6 +21,7 @@ use crate::get_mod::ModelInfoResponse;
 use crate::lang_mod::LanguageModelDetailResponse;
 use crate::list_lang_mod::LanguageModelListResponse;
 use crate::list_mod::ReducedModelListResponse;
+use crate::responses::{CreateResponseRequest, DeleteResponseObject, ResponseObject};
 use reqwest::{Method, RequestBuilder};
 
 pub trait ClientConfig {
@@ -70,3 +78,25 @@ pub trait ListModelFetcher {
 pub trait ModelInfoFetcher {
     async fn fetch_model_info(&self) -> Result<ModelInfoResponse, XaiError>;
 }
+
+pub trait DeferredCompletionFetcher {
+    async fn fetch_deferred_completion(
+        &self,
+        request_id: &str,
+    ) -> Result<Option<ChatCompletionResponse>, XaiError>;
+}
+
+pub trait ResponsesFetcher {
+    async fn create_response(
+        &self,
+        request: CreateResponseRequest,
+    ) -> Result<ResponseObject, XaiError>;
+    async fn get_response(&self, response_id: &str) -> Result<ResponseObject, XaiError>;
+    async fn delete_response(&self, response_id: &str) -> Result<DeleteResponseObject, XaiError>;
+}
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
