@@ -1,3 +1,10 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::embedding_get::EmbeddingModelRequestBuilder;
@@ -5,6 +12,7 @@ use x_ai::traits::ClientConfig;
 use x_ai::traits::EmbeddingModelFetcher;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_fetch_embedding_model_info() {
     let client = XaiClient::builder()
         .build()
@@ -35,3 +43,9 @@ async fn test_fetch_embedding_model_info() {
     // assert_eq!(model_info.prompt_text_token_price, 1);
     // assert_eq!(model_info.prompt_image_token_price, 2);
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

@@ -1,3 +1,10 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::list_lang_mod::LanguageModelRequestBuilder;
@@ -5,6 +12,7 @@ use x_ai::traits::ClientConfig;
 use x_ai::traits::ModelFetcher;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_fetch_language_models() {
     let client = XaiClient::builder()
         .build()
@@ -26,7 +34,7 @@ async fn test_fetch_language_models() {
     assert!(!model_list.models.is_empty());
 
     let first_model = &model_list.models[0];
-    assert_eq!(first_model.id, "grok-beta");
+    assert_eq!(first_model.id, "grok-4");
     assert_eq!(first_model.object, "model");
     assert_eq!(first_model.owned_by, "xai");
     assert!(first_model.input_modalities.contains(&"text".to_string()));
@@ -35,3 +43,9 @@ async fn test_fetch_language_models() {
     assert_eq!(first_model.prompt_text_token_price, 50000);
     assert_eq!(first_model.prompt_image_token_price, 0);
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

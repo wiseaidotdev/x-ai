@@ -1,10 +1,18 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use std::env;
+use x_ai::XAI_V1_URL;
 use x_ai::client::XaiClient;
 use x_ai::completions::CompletionsRequestBuilder;
 use x_ai::traits::{ClientConfig, CompletionsFetcher};
-use x_ai::XAI_V1_URL;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_create_completions() {
     let client = XaiClient::builder()
         .base_url(XAI_V1_URL)
@@ -19,7 +27,7 @@ async fn test_create_completions() {
 
     let request_builder = CompletionsRequestBuilder::new(
         client.clone(),
-        "grok-beta".to_string(),
+        "grok-4".to_string(),
         "What is AI?".to_string(),
     )
     .max_tokens(50)
@@ -42,11 +50,10 @@ async fn test_create_completions() {
     let completions = response.unwrap();
 
     assert_eq!(completions.object, "text_completion");
-    assert_eq!(completions.model, "grok-beta");
-    assert!(completions.choices.len() > 0, "No choices returned");
-
+    assert_eq!(completions.model, "grok-4");
     let choice = &completions.choices[0];
-    assert!(choice.text.len() > 0, "Choice text is empty");
+
+    assert!(!choice.text.is_empty(), "Choice text is empty");
     assert!(
         matches!(choice.finish_reason.as_str(), "length" | "stop" | "null"),
         "Unexpected finish_reason"
@@ -68,3 +75,9 @@ async fn test_create_completions() {
         );
     }
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

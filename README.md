@@ -3,62 +3,130 @@
 # ✨ 𝕏-AI
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/2rCDyKJRUEePhb1wtzWHqR/wCPbiPVjGAET17HXk9U2d/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/2rCDyKJRUEePhb1wtzWHqR/wCPbiPVjGAET17HXk9U2d/tree/main)
-![Version](https://img.shields.io/crates/v/x_ai)
-![Downloads](https://img.shields.io/crates/d/x_ai)
-![License](https://img.shields.io/crates/l/x_ai)
-![Last Commit](https://img.shields.io/github/last-commit/opensass/x-ai)
-![Docs](https://img.shields.io/docsrs/x-ai)
+[![Crates.io](https://img.shields.io/crates/v/x-ai.svg)](https://crates.io/crates/x-ai)
+[![docs](https://docs.rs/x-ai/badge.svg)](https://docs.rs/x-ai/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![banner](https://github.com/user-attachments/assets/7b420bc7-fcfe-4aa6-b79a-6dfe1a2c019b)
 
 </div>
 
-> **𝕏-AI** is a **complete SDK** and a WIP **CLI/TUI** that provides a powerful and intuitive interface to interact with the [**X-AI API**](https://docs.x.ai/api/).
+> ✨ X-AI: A CLI, TUI, and SDK for interacting with the [xAI Grok API](https://docs.x.ai/api/), allowing you to chat with Grok models, create embeddings, and inspect your API key and available models.
 
----
+## 📖 Table of Contents
 
-## 📜 Table of Contents
+- [Installation](#-installation)
+- [Features](#-features)
+- [Usage as CLI](#-usage-as-cli)
+- [Options](#-options)
+- [Subcommands](#-subcommands)
+- [Usage as SDK](#-usage-as-sdk)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-1. [Features](#-features)
-2. [Installation](#-installation)
-3. [Usage Examples](#-usage-examples)
-   - [Fetch API Key Information 🔑](#fetch-api-key-information-)
-   - [Chat Completions 💬](#chat-completions-)
-   - [Text Completions 📝](#text-completions-)
-   - [Embedding Creation 📊](#embedding-creation-)
-   - [List Models 📜](#list-models-)
-4. [Examples](#-examples)
-5. [Contributing](#-contributing)
-6. [License](#-license)
+## 🚀 Installation
 
----
+To install the `xai` CLI:
+
+```bash
+cargo install x-ai --all-features
+```
 
 ## ✨ Features
 
-- Fetch API Key Information 🔑
-- Chat Completions 💬
-- Text Completions 📝
-- Embedding Creation 📊
-- Fetch Model Information 🧐
-- List Embedding Models 📜
-- Fetch Language Model Details 🌐
-- List Language Models 🗃️
+- Interactive TUI with Settings, Chat, History, and Model Info tabs
+- Chat with Grok models (`grok-4` by default)
+- Legacy text completions
+- Create text embeddings
+- List all available models
+- Inspect a specific model's details
+- Fetch API key information
+- Deferred Chat Completions
+- Full Responses API (Create, Get, Delete)
 
----
+## Environment Variables
 
-## 📦 Installation
+Before using the CLI or SDK, export your API key:
 
-Add the following to your `Cargo.toml`:
+```bash
+export XAI_API_KEY=<your_xai_api_key>
+export XAI_MODEL=grok-4   # optional, defaults to grok-4
+```
+
+Generate an API key from the [xAI Console](https://console.x.ai).
+
+## ⌨️ Usage as CLI
+
+### Launch TUI (default, no subcommand):
+
+```sh
+xai
+```
+
+### Chat with Grok:
+
+```sh
+xai chat -t "What is the answer to life?"
+```
+
+### Legacy text completion:
+
+```sh
+xai complete -p "Once upon a time" --max-tokens 200
+```
+
+### Create embeddings:
+
+```sh
+xai embed -t "Hello, world!"
+```
+
+### List all models:
+
+```sh
+xai models
+```
+
+### Get details for a specific model:
+
+```sh
+xai model -m grok-4
+```
+
+### Show API key info:
+
+```sh
+xai apikey
+```
+
+## 🎨 Options
+
+| Option      | Description                                    |
+| ----------- | ---------------------------------------------- |
+| _(none)_    | Launch TUI mode.                               |
+| `--api-key` | xAI API key (overrides `XAI_API_KEY` env var). |
+| `--model`   | Model to use (overrides `XAI_MODEL` env var).  |
+
+## 🛠 Subcommands
+
+| Subcommand | Description                       |
+| ---------- | --------------------------------- |
+| `chat`     | Chat with a Grok model.           |
+| `complete` | Legacy text completion.           |
+| `embed`    | Create text embeddings.           |
+| `models`   | List all available models.        |
+| `model`    | Get details for a specific model. |
+| `apikey`   | Show API key information.         |
+
+## ✨ Usage as SDK
+
+Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-x_ai = "0.0.1"
-tokio = { version = "1.41.1", features = ["full"] }
+x-ai = "0.0.1"
+tokio = { version = "1", features = ["full"] }
 ```
-
----
-
-## 🛠️ Usage Examples
 
 ### Fetch API Key Information 🔑
 
@@ -66,8 +134,7 @@ tokio = { version = "1.41.1", features = ["full"] }
 use std::env;
 use x_ai::api_key::ApiKeyRequestBuilder;
 use x_ai::client::XaiClient;
-use x_ai::traits::ApiKeyFetcher;
-use x_ai::traits::ClientConfig;
+use x_ai::traits::{ApiKeyFetcher, ClientConfig};
 
 #[tokio::main]
 async fn main() {
@@ -81,32 +148,19 @@ async fn main() {
             .to_string(),
     );
 
-    let request_builder = ApiKeyRequestBuilder::new(client);
-
-    let result = request_builder.fetch_api_key_info().await;
-
-    match result {
-        Ok(api_key_info) => println!("API Key ID: {}", api_key_info.api_key_id),
-        Err(err) => eprintln!("Error fetching API key info: {:?}", err),
-    }
+    let builder = ApiKeyRequestBuilder::new(client.clone());
+    let result = builder.fetch_api_key_info().await;
+    println!("{:?}", result.unwrap());
 }
-
-// Output
-
-// API Key ID: 06e3dd6...5e7f61
 ```
-
----
 
 ### Chat Completions 💬
 
-```rust
+```rust,ignore
 use std::env;
-use x_ai::chat_compl::ChatCompletionsRequestBuilder;
+use x_ai::chat_compl::{ChatCompletionsRequestBuilder, Message};
 use x_ai::client::XaiClient;
-use x_ai::traits::ChatCompletionsFetcher;
-use x_ai::chat_compl::Message;
-use x_ai::traits::ClientConfig;
+use x_ai::traits::{ChatCompletionsFetcher, ClientConfig};
 
 #[tokio::main]
 async fn main() {
@@ -121,46 +175,20 @@ async fn main() {
     );
 
     let messages = vec![
-        Message {
-            role: "system".to_string(),
-            content: "You are Grok, a chatbot inspired by the Hitchhiker's Guide to the Galaxy."
-                .to_string(),
-        },
-        Message {
-            role: "user".to_string(),
-            content: "What is the answer to life and the universe?".to_string(),
-        },
+        Message::text("system", "You are Grok, a chatbot inspired by the Hitchhiker's Guide to the Galaxy."),
+        Message::text("user", "What is the answer to life and the universe?"),
     ];
 
-    let request_builder =
-        ChatCompletionsRequestBuilder::new(client.clone(), "grok-beta".to_string(), messages)
-            .temperature(0.0)
-            .stream(false);
-
-    let request = request_builder
-        .clone()
-        .build()
-        .expect("Failed to build request");
-
-    let response = request_builder.create_chat_completion(request).await;
-    match response {
-        Ok(completion) => {
-            println!("Chatbot Response: {}", completion.choices[0].message.content);
-        }
-        Err(err) => eprintln!("Error: {:?}", err),
-    }
+    let builder = ChatCompletionsRequestBuilder::new(client.clone(), "grok-4".to_string(), messages);
+    let request = builder.clone().build().unwrap();
+    let completion = builder.create_chat_completion(request).await.unwrap();
+    println!("Response: {}", completion.choices[0].message.content);
 }
-
-// Output
-
-// Chatbot Response: The answer to life, the universe, and everything is **42**. However, this answer is famously incomplete without knowing the question, which remains unknown. This concept comes from Douglas Adams' "The Hitchhiker's Guide to the Galaxy." If you're looking for deeper meaning or a more personal answer, I'd say it's about finding what gives your life purpose and joy, which can be quite different for everyone. What do you think might be your personal answer to life and the universe?
 ```
-
----
 
 ### Text Completions 📝
 
-```rust
+```rust,ignore
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::completions::CompletionsRequestBuilder;
@@ -178,48 +206,26 @@ async fn main() {
             .to_string(),
     );
 
-    let request_builder = CompletionsRequestBuilder::new(
+    let builder = CompletionsRequestBuilder::new(
         client.clone(),
-        "grok-beta".to_string(),
-        "Write a short poem about Rust programming.".to_string(),
+        "grok-4".to_string(),
+        "What is AI?".to_string(),
     )
-    .temperature(0.7)
     .max_tokens(50);
 
-    let request = request_builder.clone()
-        .build()
-        .expect("Failed to build request");
-
-    let response = request_builder.create_completions(request).await;
-
-    match response {
-        Ok(completion) => println!("Generated Text: {}", completion.choices[0].text),
-        Err(err) => eprintln!("Error: {:?}", err),
-    }
+    let request = builder.clone().build().unwrap();
+    let completion = builder.create_completions(request).await.unwrap();
+    println!("{}", completion.choices[0].text);
 }
-
-// Output
-
-// Generated Text:  Make the poem rhyme.
-
-// In the land of code, a language so bright,
-// Rust emerges with all its might.
-// With safety and speed, it's quite the sight,
-// Guarding memory with all its might.
-
-// Fear not the bugs, nor the seg
 ```
-
----
 
 ### Embedding Creation 📊
 
-```rust
+```rust,ignore
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::embedding::EmbeddingRequestBuilder;
-use x_ai::traits::ClientConfig;
-use x_ai::traits::EmbeddingFetcher;
+use x_ai::traits::{ClientConfig, EmbeddingFetcher};
 
 #[tokio::main]
 async fn main() {
@@ -233,41 +239,26 @@ async fn main() {
             .to_string(),
     );
 
-    let input_texts = vec!["Hello, world!".to_string(), "Rust is awesome!".to_string()];
-    let model = "text-embedding-3-small".to_string();
-    let encoding_format = "float32".to_string();
+    let builder = EmbeddingRequestBuilder::new(
+        client.clone(),
+        "grok-4".to_string(),
+        vec!["Hello, world!".to_string()],
+        "float".to_string(),
+    );
 
-    let request_builder =
-        EmbeddingRequestBuilder::new(client.clone(), model, input_texts, encoding_format);
-
-    let request = request_builder
-        .clone()
-        .build()
-        .expect("Failed to build request");
-
-    let response = request_builder.create_embedding(request).await;
-
-    match response {
-        Ok(embedding) => println!("Embedding Data: {:?}", embedding.data),
-        Err(err) => eprintln!("Error: {:?}", err),
-    }
+    let request = builder.clone().build().unwrap();
+    let embedding = builder.create_embedding(request).await.unwrap();
+    println!("{:?}", embedding.data);
 }
-
-// Output
-
-// TODO
 ```
-
----
 
 ### List Models 📜
 
-```rust
+```rust,ignore
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::list_mod::ReducedModelListRequestBuilder;
-use x_ai::traits::ClientConfig;
-use x_ai::traits::ListModelFetcher;
+use x_ai::traits::{ClientConfig, ListModelFetcher};
 
 #[tokio::main]
 async fn main() {
@@ -281,85 +272,20 @@ async fn main() {
             .to_string(),
     );
 
-    let request_builder = ReducedModelListRequestBuilder::new(client);
-
-    let result = request_builder.fetch_model_info().await;
-
-    match result {
-        Ok(model_list) => {
-            for model in model_list.data {
-                println!("Model ID: {}, Owned By: {}", model.id, model.owned_by);
-            }
-        }
-        Err(err) => eprintln!("Error fetching models: {:?}", err),
+    let builder = ReducedModelListRequestBuilder::new(client.clone());
+    let models = builder.fetch_model_info().await.unwrap();
+    for model in models.data {
+        println!("• {} (owned by: {})", model.id, model.owned_by);
     }
 }
-
-// Output
-
-// Model ID: grok-beta, Owned By: xai
-// Model ID: grok-vision-beta, Owned By: xai
 ```
-
----
-
-## 📌 Examples
-
-> [!WARNING]  
-> 🚧 Under Construction
-
-This repository contains a list of notebooks examples on how to use the sdk and or the cli. To use the notebooks in this repository, you need to set up your environment. Follow these steps to get started:
-
-1. Clone the repository to your local machine:
-
-   ```sh
-   git clone https://github.com/opensass/x-ai.git
-   ```
-
-1. Install the required dependencies and libraries. Make sure you have [`Rust`](https://rustup.rs/), [`Jupyter Notebook`](https://jupyter.org/install), and [`evcxr_jupyter`](https://github.com/evcxr/evcxr/blob/main/evcxr_jupyter/README.md) installed on your system.
-
-   ```sh
-   # Install a Rust toolchain (e.g. nightly):
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain nightly
-
-   # Although not recommended, but, You may need to clean the python thing cz of new v3.12 venv breaking changes
-   sudo rm /usr/lib/python3.*/EXTERNALLY-MANAGED
-
-   # Install Jupyter Notebook
-   pip install notebook
-
-   # Install evcxr_jupyter, upgrade soon
-   cargo install evcxr_jupyter
-   evcxr_jupyter --install
-   ```
-
-1. Navigate to the cloned repository and build the project:
-
-   ```sh
-   cd x-ai
-   cargo build --release --all-features
-   ```
-
-1. Start Jupyter Notebook:
-
-   ```sh
-   jupyter notebook
-   ```
-
-1. Access the notebooks in your web browser by clicking on the notebook file you want to explore.
-
-| ID | Example | Open on GitHub | Launch on Binder | Launch on Colab |
-|----|---------------|-----------|:-------------|-------------|
-| 1  | **Basic** | [![Github](https://img.shields.io/badge/launch-Github-181717.svg?logo=github&logoColor=white)](./examples/basic.ipynb) | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/opensass/x-ai/main?filepath=examples/basic.ipynb) |  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/opensass/x-ai/blob/main/examples/basic.ipynb) |
-
----
 
 ## 🤝 Contributing
 
-Contributions and feedback are welcome! If you'd like to contribute, report an issue, or suggest an enhancement, please engage with the project on [GitHub](https://github.com/opensass/x-ai). Your contributions help improve this crate for the community.
+Contributions and feedback are welcome! If you'd like to contribute, report an issue, or suggest an enhancement, please engage with the project on [GitHub](https://github.com/wiseaidotdev/x-ai). Your contributions help improve this crate for the community.
 
----
+## 📄 License
 
-## 📜 License
+This project is licensed under the [MIT License](LICENSE).
 
-This crate is licensed under the MIT License. See the [`LICENSE`](LICENSE) file for details.
+© 2026 Wise AI Foundation

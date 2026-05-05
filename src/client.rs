@@ -1,6 +1,13 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
+use crate::XAI_V1_URL;
 use crate::error::XaiError;
 use crate::traits::ClientConfig;
-use crate::XAI_V1_URL;
 use reqwest::{Client as HttpClient, Method, RequestBuilder};
 use std::sync::{Arc, RwLock};
 
@@ -59,3 +66,9 @@ impl XaiClientBuilder {
         })
     }
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

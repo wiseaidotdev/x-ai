@@ -1,9 +1,17 @@
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
 use std::env;
 use x_ai::client::XaiClient;
 use x_ai::traits::ClientConfig;
 use x_ai::traits::EmbeddingModelsFetcher;
 
 #[tokio::test]
+#[ignore = "This test requires a valid API key"]
 async fn test_list_embedding_models_endpoint() {
     let client = XaiClient::builder()
         .build()
@@ -19,7 +27,7 @@ async fn test_list_embedding_models_endpoint() {
 
     assert!(result.is_ok());
     let response = result.unwrap();
-    assert_eq!(response.models.len(), 0);
+    assert!(!response.data.is_empty());
 
     // TODO: Fix this after create_embedding endpoint
     // let model = &response.models[0];
@@ -32,3 +40,9 @@ async fn test_list_embedding_models_endpoint() {
     // assert_eq!(model.prompt_image_token_price, 0);
     // assert_eq!(model.prompt_text_token_price, 100);
 }
+// Copyright 2026 Mahmoud Harmouch.
+//
+// Licensed under the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

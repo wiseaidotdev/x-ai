@@ -1,25 +1,41 @@
 [package]
 name = "x-ai"
 version = "0.0.1"
-edition = "2021"
-rust-version = "1.75"
+edition = "2024"
+rust-version = "1.89"
 description = "✨ A cli, tui, and sdk for interacting with the 𝕏-AI API"
 license = "MIT"
 keywords = ["client", "xai", "grok", "ai"]
 categories = ["command-line-utilities", "science"]
-repository = "https://github.com/opensass/x-ai"
+repository = "https://github.com/wiseaidotdev/x-ai"
 documentation = "https://docs.rs/x-ai"
 authors = ["Mahmoud Harmouch <oss@wiseai.dev>"]
 exclude = ["tests"]
 
+[[bin]]
+name = "xai"
+path = "src/main.rs"
+required-features = ["cli"]
+
 [dependencies]
-reqwest = { version = "0.12.9", features = ["json", "blocking"] }
-serde = { version = "1.0.215", features = ["derive"] }
-serde_json = "1.0.133"
-thiserror = "2.0.3"
+reqwest = { version = "0.13.3", features = ["json", "blocking"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+thiserror = "2.0.18"
+tokio = { version = "1.52.2", features = ["full"], optional = true }
+anyhow = { version = "1.0.102", optional = true }
+clap = { version = "4.6.1", features = ["derive"], optional = true }
+ratatui = { version = "0.29", features = ["crossterm"], optional = true }
+tui-input = { version = "0.11", optional = true }
+crossterm = { version = "0.28", optional = true }
+strum = { version = "0.27", features = ["derive"], optional = true }
+strum_macros = { version = "0.27", optional = true }
+
+[features]
+cli = ["clap", "ratatui", "tui-input", "crossterm", "strum", "strum_macros", "anyhow", "tokio"]
 
 [dev-dependencies]
-tokio = { version = "1.41.1", features = ["full"] }
+tokio = { version = "1.52.2", features = ["full"] }
 
 [profile.release]
 opt-level = "z"
